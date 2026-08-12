@@ -1,4 +1,5 @@
 services:
+  # Polls every 5 minutes and alerts on a state change.
   rspon-check:
     build: .
     image: rspon-check:local
@@ -9,6 +10,26 @@ services:
       TZ: Asia/Jakarta
     volumes:
       - ./state:/app/state
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  # Answers /cek, /status, /help on demand. Long polling -- no inbound ports.
+  rspon-bot:
+    build: .
+    image: rspon-check:local
+    container_name: rspon-bot
+    restart: unless-stopped
+    command: ["python", "/app/rspon_bot.py"]
+    env_file: .env
+    environment:
+      TZ: Asia/Jakarta
+    volumes:
+      - ./state:/app/state
+    depends_on:
+      - rspon-check
     logging:
       driver: json-file
       options:

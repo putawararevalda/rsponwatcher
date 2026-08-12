@@ -103,14 +103,17 @@ def lookup_patient(s, key):
     }
 
 
-def check_jkn(s, key, pat):
-    """Step 2: JKN/BPJS + the target date. Returns (up: bool, clinics, message)."""
+def check_jkn(s, key, pat, visit_date=None):
+    """Step 2: JKN/BPJS + a target date. Returns (up: bool, clinics, message).
+
+    Defaults to the watched date; the Telegram bot passes an explicit one.
+    """
     r = s.post(
         BASE + "/ajax/pilih-jaminan-tanggal.html",
         data={
             "key": key,
             "jaminan": pat["jkn"],
-            "tgl": VISIT_DATE,
+            "tgl": visit_date or VISIT_DATE,
             "pasien": pat["pasien"],
             "noka": pat["noka"],
             "no_rm": pat["no_rm"],

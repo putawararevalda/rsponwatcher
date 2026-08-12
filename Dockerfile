@@ -19,7 +19,7 @@ RUN set -eux; \
 WORKDIR /app
 RUN pip install --no-cache-dir requests==2.32.3
 
-COPY rspon_check.py crontab /app/
+COPY rspon_check.py rspon_bot.py crontab /app/
 RUN mkdir -p /app/state
 
 # Absolute path is required: as PID 1 supercronic re-execs os.Args[0] via

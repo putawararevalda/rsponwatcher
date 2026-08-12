@@ -48,6 +48,28 @@ Telegram blocks bots from opening a conversation.
 
 Leave both blank plus `RSPON_DRY_RUN=1` to log the messages instead of sending.
 
+## Telegram bot (on-demand checks)
+
+A second container runs a bot so anyone on the whitelist can check without SSH:
+
+| Command | Does |
+|---|---|
+| `/cek` | Check JKN/BPJS now for the watched date |
+| `/cek 2026-08-26` | Check a specific date (must be inside H+1..H+14) |
+| `/status` | Last result the watcher recorded, from `state/last.json` |
+| `/help` | Usage |
+
+It uses **long polling**, so the CasaOS box needs no public IP, no port
+forwarding and no webhook TLS — only outbound calls to `api.telegram.org`.
+
+Checks are JKN/BPJS only against the single patient in `.env`; nobody types a
+medical record number into a chat. `TELEGRAM_ALLOWED_IDS` gates access (falling
+back to `TELEGRAM_CHAT_IDS`), unlisted chats are ignored silently, and
+`BOT_COOLDOWN_SECONDS` throttles each chat to one check per minute.
+
+Every recipient must message the bot once before it can reply to them. In
+groups, add the bot and use the group's negative ID.
+
 ## Deploy on CasaOS
 
 CasaOS has no cron UI, and edits to the host crontab do not reliably survive
