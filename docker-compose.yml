@@ -1,0 +1,16 @@
+services:
+  rspon-check:
+    build: .
+    image: rspon-check:local
+    container_name: rspon-check
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Asia/Jakarta
+    volumes:
+      - ./state:/app/state
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

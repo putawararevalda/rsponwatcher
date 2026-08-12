@@ -1,0 +1,3 @@
+# Poll RSPON for JKN/BPJS availability every 5 minutes.
+# supercronic runs this with the container's environment, so .env values apply.
+*/5 * * * * python /app/rspon_check.py
